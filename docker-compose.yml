@@ -1,0 +1,18 @@
+services:
+  bot:
+    build: .
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    environment:
+      GOOGLE_CLIENT_SECRETS_PATH: /app/data/client_secret.json
+      GOOGLE_TOKEN_PATH: /app/data/token.json
+      DATABASE_PATH: /app/data/bot_data.db
+      TZ: Europe/Moscow
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

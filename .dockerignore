@@ -1,0 +1,11 @@
+.venv
+venv
+__pycache__
+*.pyc
+.git
+.env
+token.json
+client_secret.json
+bot_data.db
+data/
+*.md
